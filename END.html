@@ -1,0 +1,273 @@
+<!-- FULL HTML + CSS + JS (INTERACTIVE & COLORFUL) -->
+<!-- This version does NOT use Next.js syntax — you requested "full mix HTML code" →
+     so this is a pure HTML+CSS+JS output but still structured like the SSG department page. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KL University — Computer Science Department</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f0f4ff;
+      color: #333;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #5a00e0, #007bff);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* DEPARTMENT INFO CARD */
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .card h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: #4b00c1;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .info-box {
+      background: #eef3ff;
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 5px solid #4b00c1;
+    }
+
+    /* HIGHLIGHTS */
+    ul li {
+      margin: 6px 0;
+    }
+
+    /* SEARCH BAR */
+    #searchBar {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    #searchBar:focus {
+      border-color: #4b00c1;
+      outline: none;
+      box-shadow: 0 0 6px rgba(75, 0, 193, 0.4);
+    }
+
+    /* FACULTY CARDS */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .faculty-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .faculty-card:hover {
+      transform: scale(1.05);
+    }
+
+    .faculty-card img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 4px solid #4b00c1;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #fff;
+      padding: 15px;
+      margin-top: 50px;
+      text-align: center;
+      color: #777;
+      border-top: 2px solid #ddd;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>KL University — Computer Science Engineering</h1>
+    <p>Dynamic, Interactive & Colourful SSG-style Department Page</p>
+  </header>
+
+  <div class="container">
+
+    <!-- DEPARTMENT INFO -->
+    <div class="card">
+      <h2>About the Department</h2>
+      <p>
+        The CSE Department at KL University is known for innovation, research excellence, and top-quality teaching.
+        Programs include B.Tech, M.Tech, and Ph.D with strong focus on AI, ML, Cybersecurity, and Cloud.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <strong>Building:</strong>
+          <p>Tech Block - II</p>
+        </div>
+        <div class="info-box">
+          <strong>Established:</strong>
+          <p>1995</p>
+        </div>
+        <div class="info-box">
+          <strong>Programs Offered:</strong>
+          <p>B.Tech, M.Tech, Ph.D</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px; color:#4b00c1">Department Strengths</h3>
+      <ul>
+        <li>AI & ML Research Labs</li>
+        <li>Strong Industry Tie-ups</li>
+        <li>Modern Smart Classrooms</li>
+        <li>Startup & Innovation Support</li>
+        <li>High Placement Record</li>
+      </ul>
+    </div>
+
+    <!-- FACULTY DIRECTORY -->
+    <div class="card">
+      <h2>Faculty Directory</h2>
+      <input type="text" id="searchBar" placeholder="Search Faculty by Name..." />
+
+      <div class="faculty-grid" id="facultyGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 KL University — Interactive Department Page (Static Style Template)
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const facultyData = [
+      {
+        name: 'Dr. Ramesh Koneru',
+        position: 'Head of Department',
+        specialization: 'Artificial Intelligence',
+        email: 'ramesh.k@kluniversity.in',
+        phone: '+91-9876543210',
+        image: 'https://randomuser.me/api/portraits/men/41.jpg'
+      },
+      {
+        name: 'Prof. Sneha Varma',
+        position: 'Associate Professor',
+        specialization: 'Machine Learning',
+        email: 'sneha.v@kluniversity.in',
+        phone: '+91-9988776655',
+        image: 'https://randomuser.me/api/portraits/women/68.jpg'
+      },
+      {
+        name: 'Dr. Ajay Sharma',
+        position: 'Assistant Professor',
+        specialization: 'Cybersecurity',
+        email: 'ajay.s@kluniversity.in',
+        phone: '+91-9090909090',
+        image: 'https://randomuser.me/api/portraits/men/22.jpg'
+      },
+      {
+        name: 'Prof. Meera Kalyan',
+        position: 'Assistant Professor',
+        specialization: 'Cloud Computing',
+        email: 'meera.k@kluniversity.in',
+        phone: '+91-9123456789',
+        image: 'https://randomuser.me/api/portraits/women/14.jpg'
+      }
+    ];
+
+    const facultyGrid = document.getElementById('facultyGrid');
+
+    function renderFaculty(list) {
+      facultyGrid.innerHTML = '';
+      list.forEach(f => {
+        const card = `
+          <div class="faculty-card">
+            <img src="${f.image}" alt="${f.name}" />
+            <h3>${f.name}</h3>
+            <p style="color:#4b00c1; font-weight:600;">${f.position}</p>
+            <p><strong>Specialization:</strong> ${f.specialization}</p>
+            <p>Email: ${f.email}</p>
+            <p>Phone: ${f.phone}</p>
+          </div>
+        `;
+        facultyGrid.innerHTML += card;
+      });
+    }
+
+    // Initial Render
+    renderFaculty(facultyData);
+
+    // Search Functionality
+    document.getElementById('
